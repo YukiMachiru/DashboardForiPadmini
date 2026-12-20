@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#f3ecd5" />
-  <title>Sendai Dashboard</title>
+  <title>SENDAI Dashboard</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f3ecd5%22/><text x=%2232%22 y=%2247%22 text-anchor=%22middle%22 font-size=%2242%22>🚉</text></svg>" />
   <style>
     :root {
@@ -17,107 +17,103 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg-base); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif; }
-    .dashboard { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; width: 100vw; padding: 20px 28px 22px; gap: 16px; }
-    .topbar, .topbar-left, .weather-main, .weather-left, .train-header, .train-title, .dep-box, .dep-countdown { display: flex; align-items: center; }
-    .topbar, .train-header { justify-content: space-between; }
-    .topbar { padding-bottom: 4px; }
-    .topbar-left { gap: 10px; }
-    .icon-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-sub); border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .2s, opacity .2s; }
-    .icon-btn:active { background: var(--bg-card-alt); }
-    .icon-btn.active { background: var(--accent); color: var(--bg-base); border-color: var(--accent); }
-    .location-label { font-size: 13px; font-weight: 500; letter-spacing: .14em; color: var(--text-muted); }
-    .main-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; min-height: 0; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
-    .clock-card { align-items: flex-start; padding-left: 34px; }
-    .date-display { font-size: clamp(18px, 2.2vw, 26px); font-weight: 500; color: var(--text-sub); letter-spacing: .06em; margin-bottom: 6px; }
-    .time-row { display: flex; align-items: baseline; gap: 10px; line-height: 1; }
-    .time-hm { font-size: clamp(76px, 11.5vw, 148px); font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-    .time-sec { font-size: clamp(28px, 3.6vw, 48px); font-weight: 300; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
-    .weather-card { justify-content: space-between; gap: 14px; }
-    .weather-main { justify-content: space-between; gap: 16px; }
-    .weather-left { gap: 18px; }
-    .weather-icon { width: 68px; height: 68px; flex-shrink: 0; color: var(--accent-dark); }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg-base); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif; }
+    .dashboard { display: grid; grid-template-rows: 1.05fr 1.65fr; height: 100dvh; width: 100vw; padding: 20px 26px 24px; gap: 20px; position: relative; }
+    .location-label { position: absolute; top: 18px; right: 28px; z-index: 10; font-size: 15px; font-weight: 600; letter-spacing: .2em; color: var(--text-muted); }
+    .card { min-height: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 26px; padding: 24px 30px; }
+    .clock-card { display: flex; align-items: center; justify-content: space-between; padding: 18px 42px; gap: 24px; }
+    .date-display { font-size: clamp(34px, 4.6vw, 56px); font-weight: 500; color: var(--text-sub); letter-spacing: .04em; line-height: 1.15; white-space: pre-line; }
+    .time-row { display: flex; align-items: baseline; gap: 12px; line-height: .92; margin-top: 8px; }
+    .time-hm { font-size: clamp(96px, 16vw, 200px); font-weight: 300; letter-spacing: -.03em; color: var(--text-main); font-variant-numeric: tabular-nums; }
+    .time-sec { font-size: clamp(38px, 5vw, 66px); font-weight: 300; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .bottom-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; min-height: 0; }
+    .weather-card, .train-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .weather-main { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .weather-left { display: flex; align-items: center; gap: 20px; }
+    .weather-icon { width: 90px; height: 90px; flex-shrink: 0; color: var(--accent-dark); }
     .weather-icon svg { width: 100%; height: 100%; }
-    .temp-now { font-size: clamp(44px, 5.5vw, 68px); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
-    .weather-desc { font-size: 16px; color: var(--text-sub); margin-top: 6px; }
-    .weather-stats { text-align: right; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--text-sub); }
-    .hi-lo { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .temp-now { font-size: clamp(58px, 7.2vw, 90px); font-weight: 300; color: var(--text-main); line-height: 1; font-variant-numeric: tabular-nums; }
+    .weather-desc { font-size: 22px; font-weight: 500; color: var(--text-sub); margin-top: 8px; }
+    .weather-stats { text-align: right; display: flex; flex-direction: column; gap: 8px; color: var(--text-sub); }
+    .hi-lo { display: flex; align-items: center; justify-content: flex-end; gap: 14px; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .temp-hi { color: var(--accent-dark); } .temp-lo { color: var(--accent); }
-    .weather-meta { font-size: 13px; color: var(--text-muted); }
-    .hourly-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .hour-item { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; color: var(--text-sub); font-variant-numeric: tabular-nums; }
-    .hour-icon { width: 24px; height: 24px; color: var(--accent-dark); } .hour-icon svg { width: 100%; height: 100%; }
-    .hour-temp { font-size: 14px; font-weight: 500; color: var(--text-main); } .hour-pop { font-size: 11px; color: var(--accent-dark); }
-    .train-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 16px 26px; display: flex; flex-direction: column; gap: 12px; }
-    .train-title { gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: .04em; }
-    .line-badge { background: var(--accent); color: var(--bg-base); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; letter-spacing: .06em; white-space: nowrap; }
-    .train-status { font-size: 12px; color: var(--text-sub); background: var(--bg-card-alt); padding: 4px 10px; border-radius: 999px; }
-    .train-status.delay { color: var(--danger); border: 1px solid var(--danger); background: transparent; }
-    .departures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .dep-box { background: var(--bg-base); border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; justify-content: space-between; }
-    .dep-info { display: flex; flex-direction: column; gap: 3px; }
-    .dep-dir { font-size: 13px; font-weight: 600; color: var(--text-sub); }
-    .dep-next-times { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-    .dep-countdown { gap: 4px; }
-    .dep-min { font-size: clamp(32px, 4vw, 44px); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent-dark); }
-    .dep-unit { font-size: 14px; color: var(--text-sub); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(74,64,58,.45); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: var(--bg-base); border: 1px solid var(--border); border-radius: 20px; width: min(620px,100%); max-height: 88vh; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-    .modal h2 { font-size: 18px; font-weight: 600; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group label { font-size: 13px; color: var(--text-sub); font-weight: 500; }
-    .form-group textarea, .form-group input { width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--text-main); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .form-group textarea { min-height: 90px; resize: vertical; }
-    .form-hint { font-size: 11px; color: var(--text-muted); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; }
-    .btn-primary, .btn-secondary { border-radius: 10px; padding: 9px 18px; font-size: 13px; cursor: pointer; }
-    .btn-primary { background: var(--accent-dark); color: var(--bg-base); border: none; }
-    .btn-secondary { background: var(--bg-card); color: var(--text-sub); border: 1px solid var(--border); }
-    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
-    @media (max-width: 700px) {
+    .weather-meta { font-size: 17px; color: var(--text-muted); }
+    .hourly-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .hour-item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 16px; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+    .hour-icon { width: 34px; height: 34px; color: var(--accent-dark); } .hour-icon svg { width: 100%; height: 100%; }
+    .hour-temp { font-size: 20px; font-weight: 600; color: var(--text-main); } .hour-pop { font-size: 14px; color: var(--accent-dark); }
+    .train-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .train-title { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; color: var(--text-main); letter-spacing: .03em; }
+    .line-badge { background: var(--accent); color: var(--bg-base); font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; letter-spacing: .06em; white-space: nowrap; }
+    .train-status { font-size: 15px; font-weight: 500; color: var(--text-sub); background: var(--bg-card-alt); padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+    .train-status.delay { color: var(--danger); border: 1.5px solid var(--danger); background: transparent; }
+    .departures-stack { display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: center; }
+    .dep-box { background: var(--bg-base); border: 1px solid var(--border); border-radius: 20px; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 12px; }
+    .dep-info { display: flex; flex-direction: column; gap: 8px; }
+    .dep-dir { font-size: 20px; font-weight: 600; color: var(--text-sub); }
+    .dep-next-times { font-size: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .dep-countdown { display: flex; align-items: baseline; gap: 6px; color: var(--text-main); }
+    .dep-label { font-size: 18px; color: var(--text-sub); }
+    .dep-time { font-size: clamp(46px, 5.6vw, 68px); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent-dark); letter-spacing: -.02em; }
+    @media (max-width: 850px) {
       html, body { height: auto; min-height: 100%; overflow: auto; }
-      .dashboard { min-height: 100dvh; height: auto; width: 100%; padding: max(14px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom)); grid-template-rows: auto auto auto; gap: 12px; }
-      .main-grid { grid-template-columns: 1fr; gap: 12px; }
-      .card { padding: 20px; border-radius: 18px; }
-      .clock-card { padding-left: 20px; min-height: 180px; }
-      .weather-card { min-height: 230px; }
-      .weather-left { gap: 10px; } .weather-icon { width: 48px; height: 48px; }
-      .weather-stats { font-size: 12px; } .hi-lo { font-size: 15px; gap: 6px; }
-      .hourly-strip { gap: 2px; }
-      .train-section { padding: 14px; }
-      .train-header { align-items: flex-start; gap: 8px; flex-wrap: wrap; }
-      .train-title { font-size: 13px; }
-      .departures-grid { grid-template-columns: 1fr; gap: 8px; }
-      .dep-box { padding: 10px 14px; }
+      .dashboard { min-height: 100dvh; height: auto; grid-template-rows: auto auto; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); gap: 14px; }
+      .location-label { top: 20px; right: 22px; }
+      .clock-card { padding: 28px 24px; gap: 12px; flex-wrap: wrap; }
+      .date-display { font-size: clamp(26px, 5vw, 40px); }
+      .time-hm { font-size: clamp(76px, 15vw, 140px); }
+      .bottom-grid { grid-template-columns: 1fr; gap: 14px; }
+      .weather-card, .train-card { min-height: 260px; }
     }
-    @media (max-width: 380px) {
+    @media (max-width: 520px) {
+      .dashboard { padding-inline: 12px; }
+      .clock-card { align-items: flex-start; flex-direction: column; padding: 24px 18px; }
+      .date-display { font-size: 28px; }
+      .time-row { margin-top: 0; gap: 8px; }
+      .time-hm { font-size: clamp(70px, 18vw, 100px); }
+      .time-sec { font-size: 36px; }
+      .card { padding: 20px 16px; border-radius: 20px; }
+      .weather-card, .train-card { min-height: 240px; }
       .weather-main { align-items: flex-start; gap: 8px; }
-      .weather-left { align-items: flex-start; gap: 6px; }
-      .weather-icon { width: 36px; height: 36px; }
-      .weather-desc { font-size: 13px; }
+      .weather-left { gap: 8px; }
+      .weather-icon { width: 48px; height: 48px; }
+      .temp-now { font-size: 52px; }
+      .weather-desc { font-size: 15px; }
+      .weather-stats { gap: 5px; }
+      .hi-lo { font-size: 17px; gap: 6px; }
       .weather-meta { font-size: 11px; }
-      .time-hm { font-size: 68px; }
+      .hourly-strip { gap: 2px; padding-top: 12px; }
+      .hour-item { font-size: 11px; gap: 4px; }
+      .hour-icon { width: 24px; height: 24px; }
+      .hour-temp { font-size: 14px; }
+      .hour-pop { font-size: 10px; }
+      .train-header { align-items: flex-start; flex-direction: column; }
+      .train-title { font-size: 17px; }
+      .line-badge { font-size: 11px; }
+      .train-status { font-size: 12px; }
+      .departures-stack { gap: 10px; }
+      .dep-box { padding: 14px 12px; }
+      .dep-dir { font-size: 14px; }
+      .dep-next-times { font-size: 11px; }
+      .dep-label { font-size: 13px; }
+      .dep-time { font-size: clamp(32px, 10vw, 48px); }
     }
   </style>
 </head>
 <body>
   <div class="dashboard">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button id="wakeLockBtn" class="icon-btn" type="button" title="画面の自動スリープを防ぎます"><span>☀</span><span id="wakeLockLabel">常時点灯 OFF</span></button>
-        <button id="settingsBtn" class="icon-btn" type="button"><span>⚙</span><span>設定</span></button>
-      </div>
-      <div class="location-label">Sendai</div>
+    <div class="location-label">SENDAI</div>
+    <header class="card clock-card" aria-label="現在時刻">
+      <div id="dateDisplay" class="date-display">----年--月--日<br>(--)</div>
+      <div class="time-row"><div id="timeHM" class="time-hm">--:--</div><div id="timeSec" class="time-sec">--</div></div>
     </header>
-    <main class="main-grid">
-      <section class="card clock-card" aria-label="現在時刻">
-        <div id="dateDisplay" class="date-display">----年--月--日 (--)</div>
-        <div class="time-row"><div id="timeHM" class="time-hm">--:--</div><div id="timeSec" class="time-sec">--</div></div>
-      </section>
+    <main class="bottom-grid">
       <section class="card weather-card" aria-label="仙台の天気">
         <div class="weather-main">
-          <div class="weather-left"><div id="weatherIcon" class="weather-icon" aria-hidden="true"></div><div><div id="tempNow" class="temp-now">--°</div><div id="weatherDesc" class="weather-desc" aria-live="polite">読み込み中...</div></div></div>
+          <div class="weather-left">
+            <div id="weatherIcon" class="weather-icon" aria-hidden="true"></div>
+            <div><div id="tempNow" class="temp-now">--°</div><div id="weatherDesc" class="weather-desc" aria-live="polite">読み込み中...</div></div>
+          </div>
           <div class="weather-stats">
             <div class="hi-lo"><span class="temp-hi">↑ <span id="tempMax">--</span>°</span><span class="temp-lo">↓ <span id="tempMin">--</span>°</span></div>
             <div class="weather-meta">降水確率 <span id="precipProb">--</span>%</div>
@@ -126,65 +122,49 @@
         </div>
         <div id="hourlyStrip" class="hourly-strip"></div>
       </section>
+      <section class="card train-card" aria-label="小鶴新田駅の発車時刻">
+        <div class="train-header">
+          <div class="train-title"><span class="line-badge">仙石線</span><span>小鶴新田駅</span></div>
+          <div id="trainStatus" class="train-status" aria-live="polite">確認中...</div>
+        </div>
+        <div class="departures-stack">
+          <div class="dep-box">
+            <div class="dep-info"><div class="dep-dir">上り・あおば通方面</div><div id="upNextTimes" class="dep-next-times">次発 --:-- / --:--</div></div>
+            <div class="dep-countdown"><span class="dep-label">あと</span><span id="upCountdown" class="dep-time">--:--</span></div>
+          </div>
+          <div class="dep-box">
+            <div class="dep-info"><div class="dep-dir">下り・多賀城・石巻方面</div><div id="downNextTimes" class="dep-next-times">次発 --:-- / --:--</div></div>
+            <div class="dep-countdown"><span class="dep-label">あと</span><span id="downCountdown" class="dep-time">--:--</span></div>
+          </div>
+        </div>
+      </section>
     </main>
-    <section class="train-section" aria-label="小鶴新田駅の発車時刻">
-      <div class="train-header">
-        <div class="train-title"><span class="line-badge">仙石線</span><span>小鶴新田駅 発車カウントダウン</span></div>
-        <div id="trainStatus" class="train-status" aria-live="polite">運行情報: 確認中...</div>
-      </div>
-      <div class="departures-grid">
-        <div class="dep-box"><div class="dep-info"><div class="dep-dir">上り・あおば通方面</div><div id="upNextTimes" class="dep-next-times">次発 --:-- / --:--</div></div><div class="dep-countdown"><span class="dep-unit">あと</span><span id="upMin" class="dep-min">--</span><span class="dep-unit">分</span></div></div>
-        <div class="dep-box"><div class="dep-info"><div class="dep-dir">下り・多賀城・石巻方面</div><div id="downNextTimes" class="dep-next-times">次発 --:-- / --:--</div></div><div class="dep-countdown"><span class="dep-unit">あと</span><span id="downMin" class="dep-min">--</span><span class="dep-unit">分</span></div></div>
-      </div>
-    </section>
-  </div>
-  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal">
-      <h2 id="settingsTitle">設定</h2>
-      <div class="form-group"><label for="upTimetable">上り（あおば通方面）時刻表</label><textarea id="upTimetable"></textarea><div class="form-hint">HH:MM 形式をカンマ区切りまたは改行で入力してください。</div></div>
-      <div class="form-group"><label for="downTimetable">下り（多賀城・石巻方面）時刻表</label><textarea id="downTimetable"></textarea><div class="form-hint">HH:MM 形式をカンマ区切りまたは改行で入力してください。</div></div>
-      <div class="form-group"><label for="proxyUrl">運行情報取得用CORSプロキシURL（任意）</label><input id="proxyUrl" type="url" placeholder="空欄の場合は直接取得を試行します" /></div>
-      <div class="modal-actions"><button id="cancelSettings" class="btn-secondary" type="button">キャンセル</button><button id="saveSettings" class="btn-primary" type="button">保存</button></div>
-    </div>
   </div>
   <script>
     const LAT = 38.2738, LON = 140.9317;
-    const DEFAULT_UP = ["05:31","05:56","06:15","06:28","06:40","06:51","07:01","07:09","07:17","07:25","07:33","07:41","07:49","07:57","08:06","08:16","08:27","08:38","08:50","09:04","09:19","09:34","09:50","10:06","10:22","10:38","10:54","11:10","11:26","11:42","11:58","12:14","12:30","12:46","13:02","13:18","13:34","13:50","14:06","14:22","14:38","14:54","15:10","15:26","15:42","15:58","16:13","16:28","16:43","16:57","17:10","17:22","17:34","17:46","17:58","18:10","18:22","18:35","18:48","19:02","19:17","19:33","19:49","20:06","20:24","20:42","21:01","21:21","21:41","22:02","22:24","22:47","23:12","23:39"];
-    const DEFAULT_DOWN = ["05:24","05:49","06:12","06:29","06:44","06:58","07:12","07:26","07:39","07:52","08:05","08:19","08:34","08:49","09:05","09:21","09:37","09:53","10:09","10:25","10:41","10:57","11:13","11:29","11:45","12:01","12:17","12:33","12:49","13:05","13:21","13:37","13:53","14:09","14:25","14:41","14:57","15:13","15:29","15:45","16:00","16:15","16:30","16:44","16:58","17:11","17:23","17:35","17:47","17:59","18:11","18:23","18:35","18:48","19:01","19:15","19:30","19:46","20:03","20:20","20:38","20:57","21:16","21:36","21:57","22:19","22:42","23:06","23:32","23:57"];
-    const STORAGE_KEY = "sendai_ipad_dashboard_v1";
-    function loadSettings() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && Array.isArray(saved.up) && Array.isArray(saved.down)) return { up: saved.up, down: saved.down, proxyUrl: typeof saved.proxyUrl === "string" ? saved.proxyUrl : "" };
-      } catch (error) { console.warn("Could not load saved dashboard settings.", error); }
-      return { up: DEFAULT_UP, down: DEFAULT_DOWN, proxyUrl: "" };
-    }
-    function saveSettings(value) { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); }
-    function parseTimes(text) {
-      return text.split(/[\s,、]+/).map(s => s.trim()).filter(s => /^\d{1,2}:\d{2}$/.test(s))
-        .map(s => { const [h,m] = s.split(":").map(Number); return h < 24 && m < 60 ? `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}` : ""; })
-        .filter(Boolean).sort();
-    }
-    let settings = loadSettings();
+    const UP_TIMES = ["05:31","05:56","06:15","06:28","06:40","06:51","07:01","07:09","07:17","07:25","07:33","07:41","07:49","07:57","08:06","08:16","08:27","08:38","08:50","09:04","09:19","09:34","09:50","10:06","10:22","10:38","10:54","11:10","11:26","11:42","11:58","12:14","12:30","12:46","13:02","13:18","13:34","13:50","14:06","14:22","14:38","14:54","15:10","15:26","15:42","15:58","16:13","16:28","16:43","16:57","17:10","17:22","17:34","17:46","17:58","18:10","18:22","18:35","18:48","19:02","19:17","19:33","19:49","20:06","20:24","20:42","21:01","21:21","21:41","22:02","22:24","22:47","23:12","23:39"];
+    const DOWN_TIMES = ["05:24","05:49","06:12","06:29","06:44","06:58","07:12","07:26","07:39","07:52","08:05","08:19","08:34","08:49","09:05","09:21","09:37","09:53","10:09","10:25","10:41","10:57","11:13","11:29","11:45","12:01","12:17","12:33","12:49","13:05","13:21","13:37","13:53","14:09","14:25","14:41","14:57","15:13","15:29","15:45","16:00","16:15","16:30","16:44","16:58","17:11","17:23","17:35","17:47","17:59","18:11","18:23","18:35","18:48","19:01","19:15","19:30","19:46","20:03","20:20","20:38","20:57","21:16","21:36","21:57","22:19","22:42","23:06","23:32","23:57"];
     const WEEKDAYS = ["日","月","火","水","木","金","土"];
     function updateClock() {
       const now = new Date();
-      document.getElementById("dateDisplay").textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 (${WEEKDAYS[now.getDay()]})`;
+      document.getElementById("dateDisplay").textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日\n(${WEEKDAYS[now.getDay()]})`;
       document.getElementById("timeHM").textContent = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
       document.getElementById("timeSec").textContent = String(now.getSeconds()).padStart(2,"0");
-      updateDeparture(now, settings.up, "upMin", "upNextTimes");
-      updateDeparture(now, settings.down, "downMin", "downNextTimes");
+      updateDeparture(now, UP_TIMES, "upCountdown", "upNextTimes");
+      updateDeparture(now, DOWN_TIMES, "downCountdown", "downNextTimes");
     }
-    function updateDeparture(now, list, minId, nextId) {
-      if (!list.length) { document.getElementById(minId).textContent = "--"; document.getElementById(nextId).textContent = "時刻表未設定"; return; }
+    function formatCountdown(seconds) {
+      return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+    }
+    function updateDeparture(now, list, countdownId, nextId) {
       const current = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
       const next = list.map(t => { const [h,m] = t.split(":").map(Number); return { label:t, sec:h*3600+m*60 }; }).filter(t => t.sec >= current).slice(0,3);
       if (!next.length) {
         const first = list[0], [h,m] = first.split(":").map(Number);
-        document.getElementById(minId).textContent = Math.ceil((86400-current+h*3600+m*60)/60);
+        document.getElementById(countdownId).textContent = formatCountdown(86400-current+h*3600+m*60);
         document.getElementById(nextId).textContent = `始発 ${first}（翌日）`; return;
       }
-      document.getElementById(minId).textContent = Math.ceil((next[0].sec-current)/60);
+      document.getElementById(countdownId).textContent = formatCountdown(next[0].sec-current);
       document.getElementById(nextId).textContent = `次発 ${next.map(t=>t.label).join(" / ")}`;
     }
     function getWeatherSvg(code) {
@@ -226,49 +206,17 @@
       } catch (error) { console.error(error); document.getElementById("weatherDesc").textContent = "取得エラー"; }
     }
     async function fetchTrainStatus() {
-      const el = document.getElementById("trainStatus"), target = "https://tetsudo.rti-giken.jp/free/delay.json";
-      const url = settings.proxyUrl ? settings.proxyUrl + encodeURIComponent(target) : target;
+      const el = document.getElementById("trainStatus");
       try {
-        const response = await fetch(url);
+        const response = await fetch("https://tetsudo.rti-giken.jp/free/delay.json");
         if (!response.ok) throw new Error(`Train status request failed: ${response.status}`);
         const trains = await response.json(), delayed = trains.some(item => item.name && item.name.includes("仙石線"));
-        el.textContent = delayed ? "運行情報: 遅延・運休情報あり" : "運行情報: 平常運転";
+        el.textContent = delayed ? "遅延・運休情報あり" : "平常運転";
         el.classList.toggle("delay", delayed);
       } catch (error) {
-        console.error(error); el.textContent = "運行情報: 取得できません"; el.classList.remove("delay");
+        console.error(error); el.textContent = "運行情報を取得できません"; el.classList.remove("delay");
       }
     }
-    let wakeLock = null;
-    const wakeBtn = document.getElementById("wakeLockBtn"), wakeLabel = document.getElementById("wakeLockLabel");
-    wakeBtn.addEventListener("click", async () => {
-      if (!("wakeLock" in navigator)) { wakeLabel.textContent = "非対応ブラウザ"; return; }
-      if (wakeLock) {
-        await wakeLock.release(); wakeLock = null; wakeBtn.classList.remove("active"); wakeLabel.textContent = "常時点灯 OFF";
-      } else {
-        try {
-          wakeLock = await navigator.wakeLock.request("screen"); wakeBtn.classList.add("active"); wakeLabel.textContent = "常時点灯 ON";
-          wakeLock.addEventListener("release", () => { wakeLock = null; wakeBtn.classList.remove("active"); wakeLabel.textContent = "常時点灯 OFF"; });
-        } catch (error) { console.error(error); wakeLabel.textContent = "常時点灯 不可"; }
-      }
-    });
-    const modal = document.getElementById("settingsModal");
-    document.getElementById("settingsBtn").addEventListener("click", () => {
-      document.getElementById("upTimetable").value = settings.up.join(", ");
-      document.getElementById("downTimetable").value = settings.down.join(", ");
-      document.getElementById("proxyUrl").value = settings.proxyUrl || ""; modal.classList.add("open");
-      document.getElementById("upTimetable").focus();
-    });
-    document.getElementById("cancelSettings").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", event => { if (event.target === modal) modal.classList.remove("open"); });
-    document.addEventListener("keydown", event => { if (event.key === "Escape") modal.classList.remove("open"); });
-    document.getElementById("saveSettings").addEventListener("click", () => {
-      const proxyUrl = document.getElementById("proxyUrl").value.trim();
-      if (proxyUrl && !/^https?:\/\//i.test(proxyUrl)) { document.getElementById("proxyUrl").setCustomValidity("http:// または https:// から始まるURLを入力してください"); document.getElementById("proxyUrl").reportValidity(); return; }
-      document.getElementById("proxyUrl").setCustomValidity("");
-      settings = { up: parseTimes(document.getElementById("upTimetable").value), down: parseTimes(document.getElementById("downTimetable").value), proxyUrl };
-      try { saveSettings(settings); } catch (error) { console.error("Could not save dashboard settings.", error); alert("設定を保存できませんでした。ブラウザのストレージ設定をご確認ください。"); return; }
-      modal.classList.remove("open"); updateClock(); fetchTrainStatus();
-    });
     updateClock(); fetchWeather(); fetchTrainStatus();
     setInterval(updateClock,1000); setInterval(fetchWeather,15*60*1000); setInterval(fetchTrainStatus,5*60*1000);
   </script>
