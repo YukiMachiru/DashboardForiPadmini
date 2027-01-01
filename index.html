@@ -4,65 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1024, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#f3ecd5" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#16181a" />
   <title>Sendai Dashboard</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f3ecd5%22/><text x=%2232%22 y=%2247%22 text-anchor=%22middle%22 font-size=%2242%22>🚉</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2316181a%22/><text x=%2232%22 y=%2247%22 text-anchor=%22middle%22 font-size=%2242%22>🚉</text></svg>" />
   <style>
-    :root {
-      --bg-base: #f3ecd5; --bg-card: #ebe2c6; --bg-card-alt: #e4d9ba;
-      --accent: #ab9b90; --accent-dark: #7d6d63; --text-main: #4a403a;
-      --text-sub: #7a6d64; --text-muted: #9a8d84; --border: rgba(171,155,144,.35);
-      --danger: #9e6b5e;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background-color: #f3ecd5; color: #4a403a; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background-color: #16181a; color: #eef0ee; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif; }
     .dashboard { position: relative; width: 100%; height: 100vh; padding: 18px 24px 20px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
-    .location-label { position: absolute; top: 16px; right: 28px; font-size: 16px; font-weight: 600; letter-spacing: .2em; color: #9a8d84; z-index: 10; }
-    .card { background-color: #ebe2c6; border: 1px solid rgba(171,155,144,.4); border-radius: 24px; padding: 20px 28px; }
+    .card { background-color: #202427; border: 1px solid rgba(154,163,168,.16); border-radius: 24px; padding: 20px 28px; }
     .clock-card { height: 33%; min-height: 220px; margin-bottom: 18px; display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; padding: 16px 38px; }
-    .date-display { font-size: 46px; font-weight: 500; color: #7a6d64; letter-spacing: .04em; line-height: 1.25; white-space: nowrap; }
+    .date-display { font-size: 46px; font-weight: 500; color: #9aa3a8; letter-spacing: .04em; line-height: 1.25; white-space: nowrap; }
     .time-row { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; line-height: 1; }
-    .time-hm { font-size: 156px; font-weight: 300; letter-spacing: -.03em; color: #4a403a; font-variant-numeric: tabular-nums; }
-    .time-sec { font-size: 56px; font-weight: 300; color: #7d6d63; margin-left: 10px; font-variant-numeric: tabular-nums; }
+    .time-hm { font-size: 156px; font-weight: 300; letter-spacing: -.03em; color: #eef0ee; font-variant-numeric: tabular-nums; }
+    .time-sec { font-size: 56px; font-weight: 300; color: #9aa3a8; margin-left: 10px; font-variant-numeric: tabular-nums; }
     .bottom-grid { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; min-height: 0; }
     .weather-card { width: 51%; margin-right: 18px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
     .weather-main { display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; }
     .weather-left { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
-    .weather-icon { width: 84px; height: 84px; margin-right: 16px; color: #7d6d63; }
+    .weather-icon { width: 84px; height: 84px; margin-right: 16px; color: #eef0ee; }
     .weather-icon svg { width: 100%; height: 100%; }
-    .temp-now { font-size: 76px; font-weight: 300; color: #4a403a; line-height: 1; font-variant-numeric: tabular-nums; }
-    .weather-desc { font-size: 22px; font-weight: 500; color: #7a6d64; margin-top: 8px; }
-    .weather-stats { text-align: right; color: #7a6d64; }
+    .temp-now { font-size: 76px; font-weight: 300; color: #eef0ee; line-height: 1; font-variant-numeric: tabular-nums; }
+    .weather-desc { font-size: 22px; font-weight: 500; color: #9aa3a8; margin-top: 8px; }
+    .weather-stats { text-align: right; color: #9aa3a8; }
     .hi-lo { font-size: 26px; font-weight: 600; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
-    .temp-hi { color: #7d6d63; margin-right: 12px; } .temp-lo { color: #ab9b90; }
-    .weather-meta { font-size: 17px; color: #9a8d84; margin-top: 4px; }
-    .hourly-strip { display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-justify-content: space-between; justify-content: space-between; padding-top: 18px; border-top: 1px solid rgba(171,155,144,.35); }
-    .hour-item { width: 16%; text-align: center; font-size: 16px; color: #7a6d64; font-variant-numeric: tabular-nums; }
-    .hour-icon { width: 34px; height: 34px; margin: 6px auto; color: #7d6d63; }
+    .temp-hi { color: #d4c3b3; margin-right: 12px; } .temp-lo { color: #8d999e; }
+    .weather-meta { font-size: 17px; color: #6e777c; margin-top: 4px; }
+    .hourly-strip { display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-justify-content: space-between; justify-content: space-between; padding-top: 18px; border-top: 1px solid rgba(154,163,168,.16); }
+    .hour-item { width: 16%; text-align: center; font-size: 16px; color: #9aa3a8; font-variant-numeric: tabular-nums; }
+    .hour-icon { width: 34px; height: 34px; margin: 6px auto; color: #eef0ee; }
     .hour-icon svg { width: 100%; height: 100%; }
-    .hour-temp { font-size: 20px; font-weight: 600; color: #4a403a; }
-    .hour-pop { font-size: 14px; color: #7d6d63; margin-top: 2px; }
+    .hour-temp { font-size: 20px; font-weight: 600; color: #eef0ee; }
+    .hour-pop { font-size: 14px; color: #8d999e; margin-top: 2px; }
     .train-card { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
     .train-header { display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; margin-bottom: 14px; }
-    .train-title { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 22px; font-weight: 600; color: #4a403a; letter-spacing: .03em; }
-    .line-badge { background-color: #ab9b90; color: #f3ecd5; font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-right: 10px; letter-spacing: .06em; }
+    .train-title { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 22px; font-weight: 600; color: #eef0ee; letter-spacing: .03em; }
+    .line-badge { background-color: #6e777c; color: #eef0ee; font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-right: 10px; letter-spacing: .06em; }
     .train-badges { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
-    .dia-badge { font-size: 13px; font-weight: 500; color: #7d6d63; border: 1px solid rgba(171,155,144,.55); padding: 4px 10px; border-radius: 999px; margin-right: 8px; white-space: nowrap; }
-    .train-status { font-size: 15px; font-weight: 500; color: #7a6d64; background-color: #e4d9ba; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
-    .train-status.delay { color: #9e6b5e; border: 1.5px solid #9e6b5e; background-color: transparent; }
+    .dia-badge { font-size: 13px; font-weight: 500; color: #9aa3a8; border: 1px solid rgba(154,163,168,.35); padding: 4px 10px; border-radius: 999px; margin-right: 8px; white-space: nowrap; }
+    .train-status { font-size: 15px; font-weight: 500; color: #eef0ee; background-color: #2c3135; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+    .train-status.delay { color: #e09f96; border: 1.5px solid #e09f96; background-color: transparent; }
     .departures-stack { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
-    .dep-box { background-color: #f3ecd5; border: 1px solid rgba(171,155,144,.35); border-radius: 20px; padding: 18px 22px; display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; height: 47%; }
-    .dep-dir { font-size: 20px; font-weight: 600; color: #7a6d64; margin-bottom: 6px; }
-    .dep-next-times { font-size: 15px; line-height: 1.45; color: #9a8d84; font-variant-numeric: tabular-nums; }
+    .dep-box { background-color: #16181a; border: 1px solid rgba(154,163,168,.16); border-radius: 20px; padding: 18px 22px; display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; height: 47%; }
+    .dep-dir { font-size: 20px; font-weight: 600; color: #9aa3a8; margin-bottom: 6px; }
+    .dep-next-times { font-size: 15px; line-height: 1.45; color: #6e777c; font-variant-numeric: tabular-nums; }
     .dep-countdown { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; }
-    .dep-label { font-size: 18px; color: #7a6d64; margin-right: 6px; }
-    .dep-time { font-size: 56px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: #7d6d63; letter-spacing: -.02em; }
+    .dep-time { font-size: 56px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: #eef0ee; letter-spacing: -.02em; }
   </style>
 </head>
 <body>
   <div class="dashboard">
-    <div class="location-label">SENDAI</div>
     <header class="card clock-card" aria-label="現在時刻">
       <div id="dateDisplay" class="date-display">----年--月--日<br>(--)</div>
       <div class="time-row"><div id="timeHM" class="time-hm">--:--</div><div id="timeSec" class="time-sec">--</div></div>
@@ -93,11 +84,11 @@
         <div class="departures-stack">
           <div class="dep-box">
             <div class="dep-info"><div class="dep-dir">上り・あおば通方面</div><div id="upNextTimes" class="dep-next-times">次発<br>--:-- / --:--</div></div>
-            <div class="dep-countdown"><span class="dep-label">あと</span><span id="upCountdown" class="dep-time">--:--</span></div>
+            <div class="dep-countdown"><span id="upCountdown" class="dep-time">--:--</span></div>
           </div>
           <div class="dep-box">
             <div class="dep-info"><div class="dep-dir">下り・多賀城・石巻方面</div><div id="downNextTimes" class="dep-next-times">次発<br>--:-- / --:--</div></div>
-            <div class="dep-countdown"><span class="dep-label">あと</span><span id="downCountdown" class="dep-time">--:--</span></div>
+            <div class="dep-countdown"><span id="downCountdown" class="dep-time">--:--</span></div>
           </div>
         </div>
       </section>
@@ -114,10 +105,52 @@
       "2027-04-29","2027-05-03","2027-05-04","2027-05-05","2027-07-19","2027-08-11",
       "2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"
     ];
-    var UP_WEEKDAY = ["05:00","05:31","05:56","06:15","06:28","06:40","06:51","07:01","07:09","07:17","07:25","07:33","07:41","07:49","07:57","08:06","08:16","08:27","08:38","08:50","09:04","09:19","09:34","09:50","10:06","10:22","10:38","10:54","11:10","11:26","11:42","11:58","12:14","12:30","12:46","13:02","13:18","13:34","13:50","14:06","14:22","14:38","14:54","15:10","15:26","15:42","15:58","16:13","16:28","16:43","16:57","17:10","17:22","17:34","17:46","17:58","18:10","18:22","18:35","18:48","19:02","19:17","19:33","19:49","20:06","20:24","20:42","21:01","21:21","21:41","22:02","22:24","22:47","23:12","23:39"];
-    var UP_HOLIDAY = ["05:00","05:35","06:05","06:25","06:45","07:02","07:18","07:34","07:50","08:06","08:22","08:38","08:54","09:10","09:26","09:42","09:58","10:14","10:30","10:46","11:02","11:18","11:34","11:50","12:06","12:22","12:38","12:54","13:10","13:26","13:42","13:58","14:14","14:30","14:46","15:02","15:18","15:34","15:50","16:06","16:22","16:38","16:54","17:10","17:26","17:42","17:58","18:14","18:30","18:46","19:02","19:19","19:36","19:54","20:13","20:32","20:52","21:13","21:35","21:58","22:22","22:46","23:12","23:39"];
-    var DOWN_WEEKDAY = ["05:31","05:56","06:18","06:34","06:48","07:02","07:15","07:28","07:41","07:54","08:07","08:20","08:34","08:49","09:05","09:21","09:37","09:53","10:09","10:25","10:41","10:57","11:13","11:29","11:45","12:01","12:17","12:33","12:49","13:05","13:21","13:37","13:53","14:09","14:25","14:41","14:57","15:13","15:29","15:45","16:00","16:15","16:30","16:44","16:58","17:11","17:23","17:35","17:47","17:59","18:11","18:23","18:35","18:48","19:01","19:15","19:30","19:46","20:03","20:20","20:38","20:57","21:16","21:36","21:57","22:19","22:42","23:06","23:32","23:57"];
-    var DOWN_HOLIDAY = ["05:31","06:00","06:24","06:44","07:02","07:19","07:36","07:52","08:08","08:24","08:40","08:56","09:12","09:28","09:44","10:00","10:16","10:32","10:48","11:04","11:20","11:36","11:52","12:08","12:24","12:40","12:56","13:12","13:28","13:44","14:00","14:16","14:32","14:48","15:04","15:20","15:36","15:52","16:08","16:24","16:40","16:56","17:12","17:28","17:44","18:00","18:16","18:32","18:48","19:04","19:21","19:39","19:57","20:16","20:35","20:55","21:15","21:36","21:58","22:20","22:43","23:07","23:32","23:57"];
+    var UP_WEEKDAY = [
+      "05:00","05:41","05:58","06:14","06:35","06:41","06:52","07:02","07:12","07:22",
+      "07:32","07:41","07:47","07:54","08:00","08:05","08:12","08:19","08:26","08:34",
+      "08:42","08:50","09:01","09:09","09:18","09:28","09:38","09:49","09:59","10:09",
+      "10:19","10:29","10:39","10:49","10:59","11:09","11:19","11:29","11:39","11:49",
+      "11:59","12:09","12:19","12:29","12:39","12:49","13:00","13:10","13:20","13:40",
+      "13:50","14:00","14:10","14:20","14:40","15:00","15:10","15:21","15:38","15:46",
+      "15:58","16:09","16:17","16:33","16:41","16:52","17:02","17:12","17:19","17:28",
+      "17:40","17:51","18:01","18:12","18:19","18:29","18:40","18:50","18:58","19:08",
+      "19:19","19:30","19:41","19:50","20:04","20:15","20:26","20:37","20:58","21:18",
+      "21:32","21:49","22:03","22:19","22:43","23:09","23:36"
+    ];
+    var UP_HOLIDAY = [
+      "05:00","05:41","05:58","06:14","06:35","06:44","06:57","07:12","07:22","07:32",
+      "07:47","07:55","08:05","08:15","08:24","08:32","08:42","08:54","09:09","09:28",
+      "09:49","09:59","10:09","10:19","10:29","10:39","10:49","10:59","11:09","11:19",
+      "11:29","11:39","11:49","11:59","12:09","12:19","12:39","12:49","13:00","13:10",
+      "13:20","13:40","13:50","14:00","14:10","14:20","14:40","15:00","15:10","15:21",
+      "15:38","15:46","15:58","16:09","16:17","16:33","16:41","16:52","17:02","17:12",
+      "17:26","17:40","17:51","18:01","18:12","18:22","18:31","18:40","18:50","19:00",
+      "19:08","19:24","19:41","19:52","20:09","20:15","20:37","20:58","21:18","21:32",
+      "21:49","22:03","22:19","22:43","23:09","23:36"
+    ];
+    var DOWN_WEEKDAY = [
+      "05:31","06:12","06:41","06:50","07:06","07:13","07:23","07:34","07:44","07:54",
+      "08:04","08:14","08:21","08:27","08:33","08:40","08:47","09:01","09:11","09:22",
+      "09:34","09:41","09:51","10:01","10:08","10:20","10:30","10:40","10:50","11:00",
+      "11:10","11:20","11:30","11:40","11:50","12:00","12:10","12:20","12:30","12:40",
+      "12:55","13:10","13:20","13:30","13:40","14:00","14:20","14:30","14:40","15:00",
+      "15:19","15:32","15:45","16:00","16:15","16:27","16:38","16:51","17:01","17:12",
+      "17:22","17:32","17:41","17:51","17:58","18:11","18:20","18:31","18:40","18:47",
+      "18:57","19:06","19:16","19:26","19:38","19:48","19:59","20:07","20:21","20:30",
+      "20:41","20:53","21:06","21:20","21:36","21:52","22:08","22:24","22:40","23:02",
+      "23:25","23:49","00:13"
+    ];
+    var DOWN_HOLIDAY = [
+      "05:31","06:12","06:41","06:53","07:06","07:19","07:32","07:44","07:54","08:04",
+      "08:19","08:27","08:38","08:53","09:11","09:26","09:41","10:00","10:08","10:20",
+      "10:30","10:40","10:50","11:00","11:10","11:20","11:30","11:40","11:50","12:00",
+      "12:10","12:20","12:30","12:40","12:55","13:10","13:20","13:30","13:40","14:00",
+      "14:20","14:30","14:40","15:00","15:19","15:32","15:45","16:00","16:15","16:27",
+      "16:38","16:51","17:01","17:12","17:22","17:32","17:43","17:56","18:03","18:13",
+      "18:23","18:31","18:45","18:56","19:06","19:21","19:30","19:43","19:59","20:07",
+      "20:21","20:30","20:50","21:06","21:20","21:36","21:52","22:08","22:24","22:40",
+      "23:02","23:25","23:49","00:13"
+    ];
     var WEEKDAYS = ["日","月","火","水","木","金","土"];
     var WEATHER_TEXT = {0:"快晴",1:"晴れ",2:"一部曇り",3:"曇り",45:"霧",48:"着氷性の霧",51:"弱い霧雨",53:"霧雨",55:"強い霧雨",61:"弱い雨",63:"雨",65:"強い雨",71:"弱い雪",73:"雪",75:"強い雪",80:"にわか雨",81:"強いにわか雨",82:"激しいにわか雨",85:"にわか雪",86:"強いにわか雪",95:"雷雨",96:"雷雨（雹）",99:"激しい雷雨"};
 
@@ -156,6 +189,7 @@
     }
     function updateDeparture(now, todayList, tomorrowList, countdownId, nextId) {
       var current = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      if (now.getHours() < 3) current += 24 * 3600;
       var upcoming = [];
       var i, parts, hour, minute, seconds, labels = [];
       for (i = 0; i < todayList.length; i++) {
@@ -163,6 +197,7 @@
         hour = parseInt(parts[0], 10);
         minute = parseInt(parts[1], 10);
         seconds = hour * 3600 + minute * 60;
+        if (hour < 3) seconds += 24 * 3600;
         if (seconds >= current) {
           upcoming.push({ label: todayList[i], seconds: seconds });
           if (upcoming.length === 3) break;
@@ -170,8 +205,10 @@
       }
       if (upcoming.length === 0) {
         parts = tomorrowList[0].split(":");
-        seconds = (24 * 3600 - current) + parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60;
-        document.getElementById(countdownId).textContent = formatCountdown(seconds);
+        seconds = parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60;
+        if (parseInt(parts[0], 10) < 3) seconds += 24 * 3600;
+        var diff = (24 * 3600 - current) + seconds;
+        document.getElementById(countdownId).textContent = formatCountdown(diff);
         document.getElementById(nextId).innerHTML = "始発<br>" + tomorrowList[0] + "（翌日）";
         return;
       }
@@ -188,9 +225,8 @@
       if (code >= 95) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 15h11a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.7-1.4A3.2 3.2 0 0 0 6.5 15z"/><path d="M12.5 15l-2 4h3l-1.5 3.5"/></svg>';
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+cloud+'</svg>';
     }
-    var WEATHER_TEXT = {0:"快晴",1:"晴れ",2:"一部曇り",3:"曇り",45:"霧",48:"着氷性の霧",51:"弱い霧雨",53:"霧雨",55:"強い霧雨",61:"弱い雨",63:"雨",65:"強い雨",71:"弱い雪",73:"雪",75:"強い雪",80:"にわか雨",81:"強いにわか雨",82:"激しいにわか雨",85:"にわか雪",86:"強いにわか雪",95:"雷雨",96:"雷雨（雹）",99:"激しい雷雨"};
     function fetchWeather() {
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON + "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2";
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON + "&models=jma_seamless&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2";
       fetch(url).then(function(response) {
         if (!response.ok) throw new Error("Weather request failed: " + response.status);
         return response.json();
