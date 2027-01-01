@@ -19,7 +19,7 @@
     .time-hm { font-size: 156px; font-weight: 300; letter-spacing: -.03em; color: #eef0ee; font-variant-numeric: tabular-nums; }
     .time-sec { font-size: 56px; font-weight: 300; color: #9aa3a8; margin-left: 10px; font-variant-numeric: tabular-nums; }
     .bottom-grid { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; min-height: 0; }
-    .weather-card { width: 51%; margin-right: 18px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; gap: 48px; }
+    .weather-card { width: 51%; margin-right: 18px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; gap: 64px; }
     .weather-main { display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; }
     .weather-left { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
     .weather-icon { width: 84px; height: 84px; margin-right: 16px; color: #eef0ee; }
@@ -42,11 +42,11 @@
     .dia-badge { font-size: 13px; font-weight: 500; color: #9aa3a8; border: 1px solid rgba(154,163,168,.35); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
     .departures-stack { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
     .dep-box { background-color: #16181a; border: 1px solid rgba(154,163,168,.16); border-radius: 20px; padding: 18px 22px; display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; height: 47%; }
-    .dep-dir { font-size: 22px; font-weight: 600; color: #9aa3a8; margin-bottom: 8px; }
-    .dep-next-times { font-size: 26px; line-height: 1.2; font-weight: 600; color: #eef0ee; font-variant-numeric: tabular-nums; }
-    .dep-countdown { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; white-space: nowrap; }
-    .dep-label { font-size: 20px; font-weight: 600; color: #9aa3a8; margin-right: 8px; }
+    .dep-dir { font-size: 30px; font-weight: 700; color: #eef0ee; margin-bottom: 8px; }
+    .dep-next-times { font-size: 19px; line-height: 1.45; font-weight: 600; color: #9aa3a8; font-variant-numeric: tabular-nums; }
+    .dep-countdown { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: flex-end; align-items: flex-end; }
     .dep-time { font-size: 48px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: #eef0ee; letter-spacing: -.02em; }
+    .dep-second-countdown { font-size: 16px; font-weight: 600; color: #9aa3a8; margin-top: 8px; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -77,12 +77,12 @@
         </div>
         <div class="departures-stack">
           <div class="dep-box">
-            <div class="dep-info"><div class="dep-dir">上り</div><div id="upNextTimes" class="dep-next-times">次発 --:--</div></div>
-            <div class="dep-countdown"><span class="dep-label">あと</span><span id="upCountdown" class="dep-time">--分</span></div>
+            <div class="dep-info"><div class="dep-dir">上り</div><div id="upNextTime" class="dep-next-times">次発 --:--</div><div id="upSecondNextTime" class="dep-next-times">次々発 --:--</div></div>
+            <div class="dep-countdown"><span id="upCountdown" class="dep-time">--:--</span><span id="upSecondCountdown" class="dep-second-countdown">次々発まで --分</span></div>
           </div>
           <div class="dep-box">
-            <div class="dep-info"><div class="dep-dir">下り</div><div id="downNextTimes" class="dep-next-times">次発 --:--</div></div>
-            <div class="dep-countdown"><span class="dep-label">あと</span><span id="downCountdown" class="dep-time">--分</span></div>
+            <div class="dep-info"><div class="dep-dir">下り</div><div id="downNextTime" class="dep-next-times">次発 --:--</div><div id="downSecondNextTime" class="dep-next-times">次々発 --:--</div></div>
+            <div class="dep-countdown"><span id="downCountdown" class="dep-time">--:--</span><span id="downSecondCountdown" class="dep-second-countdown">次々発まで --分</span></div>
           </div>
         </div>
       </section>
@@ -175,34 +175,41 @@
       var tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
       var holidayTomorrow = isHolidayOrWeekend(tomorrow);
       document.getElementById("diaBadge").textContent = holidayToday ? "土休日ダイヤ" : "平日ダイヤ";
-      updateDeparture(now, holidayToday ? UP_HOLIDAY : UP_WEEKDAY, holidayTomorrow ? UP_HOLIDAY : UP_WEEKDAY, "upCountdown", "upNextTimes");
-      updateDeparture(now, holidayToday ? DOWN_HOLIDAY : DOWN_WEEKDAY, holidayTomorrow ? DOWN_HOLIDAY : DOWN_WEEKDAY, "downCountdown", "downNextTimes");
+      updateDeparture(now, holidayToday ? UP_HOLIDAY : UP_WEEKDAY, holidayTomorrow ? UP_HOLIDAY : UP_WEEKDAY, "upCountdown", "upSecondCountdown", "upNextTime", "upSecondNextTime");
+      updateDeparture(now, holidayToday ? DOWN_HOLIDAY : DOWN_WEEKDAY, holidayTomorrow ? DOWN_HOLIDAY : DOWN_WEEKDAY, "downCountdown", "downSecondCountdown", "downNextTime", "downSecondNextTime");
     }
     function formatCountdown(seconds) {
+      return pad2(Math.floor(seconds / 60)) + ":" + pad2(seconds % 60);
+    }
+    function formatMinutes(seconds) {
       return Math.ceil(seconds / 60) + "分";
     }
-    function updateDeparture(now, todayList, tomorrowList, countdownId, nextId) {
+    function updateDeparture(now, todayList, tomorrowList, countdownId, secondCountdownId, nextId, secondNextId) {
       var current = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-      if (now.getHours() < 3) current += 24 * 3600;
+      var upcoming = [];
       var i, parts, hour, minute, seconds;
       for (i = 0; i < todayList.length; i++) {
         parts = todayList[i].split(":");
         hour = parseInt(parts[0], 10);
         minute = parseInt(parts[1], 10);
         seconds = hour * 3600 + minute * 60;
-        if (hour < 3) seconds += 24 * 3600;
-        if (seconds >= current) {
-          document.getElementById(countdownId).textContent = formatCountdown(seconds - current);
-          document.getElementById(nextId).textContent = "次発 " + todayList[i];
-          return;
+        if (seconds < current) {
+          continue;
         }
+        upcoming.push({ label: todayList[i], seconds: seconds });
       }
-      parts = tomorrowList[0].split(":");
-      seconds = parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60;
-      if (parseInt(parts[0], 10) < 3) seconds += 24 * 3600;
-      var diff = (24 * 3600 - current) + seconds;
-      document.getElementById(countdownId).textContent = formatCountdown(diff);
-      document.getElementById(nextId).textContent = "始発 " + tomorrowList[0] + "（翌日）";
+      for (i = 0; i < tomorrowList.length; i++) {
+        parts = tomorrowList[i].split(":");
+        hour = parseInt(parts[0], 10);
+        minute = parseInt(parts[1], 10);
+        seconds = 24 * 3600 + hour * 3600 + minute * 60;
+        upcoming.push({ label: tomorrowList[i] + "（翌日）", seconds: seconds });
+      }
+      upcoming.sort(function(a, b) { return a.seconds - b.seconds; });
+      document.getElementById(countdownId).textContent = formatCountdown(upcoming[0].seconds - current);
+      document.getElementById(secondCountdownId).textContent = "次々発まで " + formatMinutes(upcoming[1].seconds - current);
+      document.getElementById(nextId).textContent = "次発 " + upcoming[0].label;
+      document.getElementById(secondNextId).textContent = "次々発 " + upcoming[1].label;
     }
     function getWeatherSvg(code) {
       var cloud = '<path d="M6.5 18h11a3.8 3.8 0 0 0 .5-7.6 5.5 5.5 0 0 0-10.6-1.5A3.5 3.5 0 0 0 6.5 18z"/>';
