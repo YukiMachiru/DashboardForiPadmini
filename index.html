@@ -19,7 +19,7 @@
     .time-hm { font-size: 156px; font-weight: 300; letter-spacing: -.03em; color: #eef0ee; font-variant-numeric: tabular-nums; }
     .time-sec { font-size: 56px; font-weight: 300; color: #9aa3a8; margin-left: 10px; font-variant-numeric: tabular-nums; }
     .bottom-grid { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; min-height: 0; }
-    .weather-card { width: 51%; margin-right: 18px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
+    .weather-card { width: 51%; margin-right: 18px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; gap: 48px; }
     .weather-main { display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; }
     .weather-left { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
     .weather-icon { width: 84px; height: 84px; margin-right: 16px; color: #eef0ee; }
@@ -31,25 +31,22 @@
     .temp-hi { color: #d4c3b3; margin-right: 12px; } .temp-lo { color: #8d999e; }
     .weather-meta { font-size: 17px; color: #6e777c; margin-top: 4px; }
     .hourly-strip { display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-justify-content: space-between; justify-content: space-between; padding-top: 18px; border-top: 1px solid rgba(154,163,168,.16); }
-    .hour-item { width: 16%; text-align: center; font-size: 16px; color: #9aa3a8; font-variant-numeric: tabular-nums; }
+    .hour-item { width: 24%; text-align: center; font-size: 16px; color: #9aa3a8; font-variant-numeric: tabular-nums; }
     .hour-icon { width: 34px; height: 34px; margin: 6px auto; color: #eef0ee; }
     .hour-icon svg { width: 100%; height: 100%; }
     .hour-temp { font-size: 20px; font-weight: 600; color: #eef0ee; }
-    .hour-pop { font-size: 14px; color: #8d999e; margin-top: 2px; }
     .train-card { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
     .train-header { display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; margin-bottom: 14px; }
     .train-title { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 22px; font-weight: 600; color: #eef0ee; letter-spacing: .03em; }
     .line-badge { background-color: #6e777c; color: #eef0ee; font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-right: 10px; letter-spacing: .06em; }
-    .train-badges { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
-    .dia-badge { font-size: 13px; font-weight: 500; color: #9aa3a8; border: 1px solid rgba(154,163,168,.35); padding: 4px 10px; border-radius: 999px; margin-right: 8px; white-space: nowrap; }
-    .train-status { font-size: 15px; font-weight: 500; color: #eef0ee; background-color: #2c3135; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
-    .train-status.delay { color: #e09f96; border: 1.5px solid #e09f96; background-color: transparent; }
+    .dia-badge { font-size: 13px; font-weight: 500; color: #9aa3a8; border: 1px solid rgba(154,163,168,.35); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
     .departures-stack { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
     .dep-box { background-color: #16181a; border: 1px solid rgba(154,163,168,.16); border-radius: 20px; padding: 18px 22px; display: -webkit-flex; display: flex; -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; height: 47%; }
-    .dep-dir { font-size: 20px; font-weight: 600; color: #9aa3a8; margin-bottom: 6px; }
-    .dep-next-times { font-size: 15px; line-height: 1.45; color: #6e777c; font-variant-numeric: tabular-nums; }
-    .dep-countdown { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; }
-    .dep-time { font-size: 56px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: #eef0ee; letter-spacing: -.02em; }
+    .dep-dir { font-size: 22px; font-weight: 600; color: #9aa3a8; margin-bottom: 8px; }
+    .dep-next-times { font-size: 26px; line-height: 1.2; font-weight: 600; color: #eef0ee; font-variant-numeric: tabular-nums; }
+    .dep-countdown { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; white-space: nowrap; }
+    .dep-label { font-size: 20px; font-weight: 600; color: #9aa3a8; margin-right: 8px; }
+    .dep-time { font-size: 48px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: #eef0ee; letter-spacing: -.02em; }
   </style>
 </head>
 <body>
@@ -76,19 +73,16 @@
       <section class="card train-card" aria-label="小鶴新田駅の発車時刻">
         <div class="train-header">
           <div class="train-title"><span class="line-badge">仙石線</span><span>小鶴新田駅</span></div>
-          <div class="train-badges">
-            <div id="diaBadge" class="dia-badge">--ダイヤ</div>
-            <div id="trainStatus" class="train-status" aria-live="polite">確認中...</div>
-          </div>
+          <div id="diaBadge" class="dia-badge">--ダイヤ</div>
         </div>
         <div class="departures-stack">
           <div class="dep-box">
-            <div class="dep-info"><div class="dep-dir">上り・あおば通方面</div><div id="upNextTimes" class="dep-next-times">次発<br>--:-- / --:--</div></div>
-            <div class="dep-countdown"><span id="upCountdown" class="dep-time">--:--</span></div>
+            <div class="dep-info"><div class="dep-dir">上り</div><div id="upNextTimes" class="dep-next-times">次発 --:--</div></div>
+            <div class="dep-countdown"><span class="dep-label">あと</span><span id="upCountdown" class="dep-time">--分</span></div>
           </div>
           <div class="dep-box">
-            <div class="dep-info"><div class="dep-dir">下り・多賀城・石巻方面</div><div id="downNextTimes" class="dep-next-times">次発<br>--:-- / --:--</div></div>
-            <div class="dep-countdown"><span id="downCountdown" class="dep-time">--:--</span></div>
+            <div class="dep-info"><div class="dep-dir">下り</div><div id="downNextTimes" class="dep-next-times">次発 --:--</div></div>
+            <div class="dep-countdown"><span class="dep-label">あと</span><span id="downCountdown" class="dep-time">--分</span></div>
           </div>
         </div>
       </section>
@@ -185,13 +179,12 @@
       updateDeparture(now, holidayToday ? DOWN_HOLIDAY : DOWN_WEEKDAY, holidayTomorrow ? DOWN_HOLIDAY : DOWN_WEEKDAY, "downCountdown", "downNextTimes");
     }
     function formatCountdown(seconds) {
-      return pad2(Math.floor(seconds / 60)) + ":" + pad2(seconds % 60);
+      return Math.ceil(seconds / 60) + "分";
     }
     function updateDeparture(now, todayList, tomorrowList, countdownId, nextId) {
       var current = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
       if (now.getHours() < 3) current += 24 * 3600;
-      var upcoming = [];
-      var i, parts, hour, minute, seconds, labels = [];
+      var i, parts, hour, minute, seconds;
       for (i = 0; i < todayList.length; i++) {
         parts = todayList[i].split(":");
         hour = parseInt(parts[0], 10);
@@ -199,22 +192,17 @@
         seconds = hour * 3600 + minute * 60;
         if (hour < 3) seconds += 24 * 3600;
         if (seconds >= current) {
-          upcoming.push({ label: todayList[i], seconds: seconds });
-          if (upcoming.length === 3) break;
+          document.getElementById(countdownId).textContent = formatCountdown(seconds - current);
+          document.getElementById(nextId).textContent = "次発 " + todayList[i];
+          return;
         }
       }
-      if (upcoming.length === 0) {
-        parts = tomorrowList[0].split(":");
-        seconds = parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60;
-        if (parseInt(parts[0], 10) < 3) seconds += 24 * 3600;
-        var diff = (24 * 3600 - current) + seconds;
-        document.getElementById(countdownId).textContent = formatCountdown(diff);
-        document.getElementById(nextId).innerHTML = "始発<br>" + tomorrowList[0] + "（翌日）";
-        return;
-      }
-      for (i = 0; i < upcoming.length; i++) labels.push(upcoming[i].label);
-      document.getElementById(countdownId).textContent = formatCountdown(upcoming[0].seconds - current);
-      document.getElementById(nextId).innerHTML = "次発<br>" + labels.join(" / ");
+      parts = tomorrowList[0].split(":");
+      seconds = parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60;
+      if (parseInt(parts[0], 10) < 3) seconds += 24 * 3600;
+      var diff = (24 * 3600 - current) + seconds;
+      document.getElementById(countdownId).textContent = formatCountdown(diff);
+      document.getElementById(nextId).textContent = "始発 " + tomorrowList[0] + "（翌日）";
     }
     function getWeatherSvg(code) {
       var cloud = '<path d="M6.5 18h11a3.8 3.8 0 0 0 .5-7.6 5.5 5.5 0 0 0-10.6-1.5A3.5 3.5 0 0 0 6.5 18z"/>';
@@ -226,7 +214,7 @@
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+cloud+'</svg>';
     }
     function fetchWeather() {
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON + "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2";
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON + "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2";
       fetch(url).then(function(response) {
         if (!response.ok) throw new Error("Weather request failed: " + response.status);
         return response.json();
@@ -240,20 +228,19 @@
         document.getElementById("tempMax").textContent = Math.round(data.daily.temperature_2m_max[0]);
         document.getElementById("tempMin").textContent = Math.round(data.daily.temperature_2m_min[0]);
         document.getElementById("precipProb").textContent = data.daily.precipitation_probability_max[0];
-        var now = new Date(), times = data.hourly.time, start = 0, i, date;
+        var now = new Date(), times = data.hourly.time, start = -1, i, date;
         for (i = 0; i < times.length; i++) {
           date = new Date(times[i]);
-          if (date.getDate() === now.getDate() && date.getHours() >= now.getHours()) { start = i; break; }
+          if (date.getTime() >= now.getTime() + 3 * 60 * 60 * 1000) { start = i; break; }
         }
         var strip = document.getElementById("hourlyStrip");
         strip.innerHTML = "";
-        for (i = start; i < Math.min(start + 6, times.length); i++) {
+        for (i = start; start >= 0 && i < times.length && i < start + 12; i += 3) {
           var item = document.createElement("div");
           item.className = "hour-item";
           item.innerHTML = "<div>" + new Date(times[i]).getHours() + "時</div>" +
             '<div class="hour-icon">' + getWeatherSvg(data.hourly.weather_code[i]) + "</div>" +
-            '<div class="hour-temp">' + Math.round(data.hourly.temperature_2m[i]) + "°</div>" +
-            '<div class="hour-pop">' + data.hourly.precipitation_probability[i] + "%</div>";
+            '<div class="hour-temp">' + Math.round(data.hourly.temperature_2m[i]) + "°</div>";
           strip.appendChild(item);
         }
       }).catch(function(error) {
@@ -262,36 +249,10 @@
       });
     }
 
-    function fetchTrainStatus() {
-      var status = document.getElementById("trainStatus");
-      fetch("https://tetsudo.rti-giken.jp/free/delay.json").then(function(response) {
-        if (!response.ok) throw new Error("Train status request failed: " + response.status);
-        return response.json();
-      }).then(function(trains) {
-        var delayed = false, i;
-        for (i = 0; i < trains.length; i++) {
-          if (trains[i].name && trains[i].name.indexOf("仙石線") !== -1) { delayed = true; break; }
-        }
-        if (delayed) {
-          status.textContent = "遅延・運休情報あり";
-          status.className = "train-status delay";
-        } else {
-          status.textContent = "平常運転";
-          status.className = "train-status";
-        }
-      }).catch(function(error) {
-        console.warn("Train status unavailable.", error);
-        status.textContent = "運行情報を取得できません";
-        status.className = "train-status";
-      });
-    }
-
     updateClock();
     fetchWeather();
-    fetchTrainStatus();
     setInterval(updateClock, 1000);
     setInterval(fetchWeather, 15 * 60 * 1000);
-    setInterval(fetchTrainStatus, 5 * 60 * 1000);
   </script>
 </body>
 </html>
